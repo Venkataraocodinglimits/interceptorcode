@@ -8,8 +8,11 @@ import { Model } from 'mongoose';
 export class UsersService {
   constructor(@InjectModel(User.name) private usersModule:Model<UserDocument>){}
 
-  async createUser(username:string, password:string){
-    const register=new this.usersModule({ username, password, role: 'user' });
+  async createUser(data:{username:string, email:string, password:string}){
+    const register=new this.usersModule({ username: data.username,
+    email: data.email,
+    password: data.password,
+    role: 'user' });
     return register.save();
   }
   async findAll(){

@@ -12,7 +12,11 @@ export class AuthService {
   ){}
   async register(dto:RegisterDto){
     const hashedPassword=await bcrypt.hash(dto.password, 10)
-    return this.userService.createUser(dto.username, hashedPassword);
+    return this.userService.createUser({
+     username:dto.username,
+     password:hashedPassword,
+     email:dto.email
+  });
   }
   async logIn(lgo: LoginDto){
     const log=await this.userService.findElement(lgo.username);
